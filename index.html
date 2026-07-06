@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alyssa Chow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#FAFAF7;--offwhite:#F4F2EC;--ink:#0F1B35;--navy:#1B2D52;
+  --muted:#6B7A96;--gold:#B8952A;--gold-light:#F9F3E3;--gold-mid:#D4AC4A;
+  --border:#DDD8CC;--card:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--offwhite);color:var(--ink);font-size:15px;line-height:1.7;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 3rem;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(244,242,236,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-name{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:0.01em;color:var(--navy)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.hero-wrap{position:relative;overflow:hidden;background:var(--offwhite);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 3rem 3rem;text-align:center}
+.hero-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:900px}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1.75rem;line-height:1.8}
+h1{font-family:'Playfair Display',serif;font-size:clamp(4.5rem,10vw,8rem);font-weight:400;line-height:1.0;letter-spacing:-0.02em;margin-bottom:2rem;color:var(--navy)}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:2rem;min-height:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:3px;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover{background:var(--gold);color:var(--ink)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--border)}
+.btn-outline:hover{border-color:var(--navy)}
+.section-wrap{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;display:flex;align-items:center;gap:10px}
+.section-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.2rem);font-weight:400;line-height:1.15;margin-bottom:2.5rem;color:var(--navy)}
+hr{border:none;border-top:1px solid var(--border);margin:0}
+.about-grid{display:grid;grid-template-columns:3fr 2fr;gap:4rem;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:15px;line-height:1.8}
+.insight-box{background:var(--gold-light);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:1.1rem 1.4rem;margin-top:1.5rem}
+.insight-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.insight-box p{font-size:14px;color:#6B4F10;line-height:1.7;margin:0}
+.skills-block{margin-bottom:1.5rem}
+.skills-block h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:12px;font-weight:500;padding:5px 13px;border-radius:3px;border:1px solid var(--border);color:var(--muted);background:var(--card)}
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--border)}
+.timeline-item{padding-left:2.5rem;padding-bottom:2.5rem;position:relative}
+.timeline-item::before{content:'';position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--offwhite);border:2px solid var(--gold)}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:0.2rem}
+.timeline-role{font-weight:600;font-size:15px;color:var(--navy)}
+.timeline-date{font-size:11px;color:var(--muted);white-space:nowrap;font-family:'DM Mono',monospace}
+.timeline-org{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:0.5rem}
+.timeline-sublabel{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:0.3rem;margin-top:0.6rem}
+.timeline-desc{font-size:14px;color:var(--muted);line-height:1.7}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(15,27,53,0.1)}
+.project-card-inner{padding:1.5rem 1.75rem}
+.project-card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-bottom:0.5rem;color:var(--navy)}
+.project-header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.75rem}
+.project-tag{font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.tag-ee{background:#EFF6FF;color:#1D4ED8}
+.tag-ai{background:#FDF4FF;color:#7E22CE}
+.tag-green{background:#F0FDF4;color:#15803D}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.65}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+.tech-badge{font-size:11px;font-weight:500;padding:3px 9px;background:var(--offwhite);border:1px solid var(--border);border-radius:3px;color:var(--muted);font-family:'DM Mono',monospace}
+.project-repo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;font-family:'DM Mono',monospace;color:var(--gold);text-decoration:none;margin-top:1rem;transition:color 0.2s}
+.project-repo:hover{color:var(--navy)}
+.stage-row{display:flex;align-items:center;gap:8px;margin-bottom:0.75rem}
+.stage-dot{width:7px;height:7px;border-radius:50%;background:#7E22CE;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.robot-card{grid-column:1/-1}
+.robot-inner{display:grid;grid-template-columns:1fr 1fr}
+.robot-viz{background:#0D1627;padding:1.5rem;min-height:220px;display:flex;align-items:center;justify-content:center}
+#robotCanvas{display:block}
+.bookshelf-wrap{background:var(--navy);padding:6rem 3rem;position:relative;overflow:hidden}
+.bookshelf-wrap .section-eyebrow{color:var(--gold-mid)}
+.bookshelf-wrap .section-eyebrow::before{background:var(--gold-mid)}
+.bookshelf-wrap h2{color:var(--white);margin-bottom:0.75rem}
+.bookshelf-subtitle{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,0.45);margin-bottom:3rem;font-size:16px}
+.shelf-scene{position:relative;padding-bottom:18px}
+.shelf-glow{position:absolute;bottom:0;right:-1rem;width:340px;height:300px;background:radial-gradient(ellipse 60% 70% at 80% 100%,rgba(255,214,120,0.28) 0%,rgba(255,214,120,0.12) 35%,transparent 70%);pointer-events:none;z-index:1}
+.shelf-lamp{position:absolute;bottom:18px;right:-0.5rem;z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.lamp-shade{width:52px;height:30px;background:linear-gradient(180deg,#D4AC4A 0%,#B8952A 100%);border-radius:26px 26px 6px 6px;box-shadow:0 0 24px 6px rgba(255,214,120,0.45);position:relative}
+.lamp-shade::after{content:'';position:absolute;bottom:-3px;left:6px;right:6px;height:5px;background:rgba(255,236,180,0.9);border-radius:0 0 6px 6px;box-shadow:0 4px 18px 4px rgba(255,214,120,0.6)}
+.lamp-neck{width:4px;height:60px;background:linear-gradient(90deg,#5C420A,#8B6914,#5C420A)}
+.lamp-base{width:44px;height:8px;background:linear-gradient(180deg,#8B6914,#3D2B06);border-radius:4px 4px 2px 2px}
+.shelf-books{display:flex;align-items:flex-end;gap:4px;padding:0 1rem;position:relative;z-index:2}
+.shelf-board{position:absolute;bottom:0;left:-3rem;right:-3rem;height:18px;background:linear-gradient(180deg,#8B6914 0%,#5C420A 60%,#3D2B06 100%);box-shadow:0 6px 20px rgba(0,0,0,0.6);z-index:1}
+.book{position:relative;cursor:pointer;transition:transform 0.3s cubic-bezier(.34,1.4,.64,1);flex-shrink:0}
+.book:hover{transform:translateY(-24px)}
+.book-cover{width:100%;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 6px;border-right:3px solid rgba(0,0,0,0.3)}
+.book-spine-title{position:relative;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Playfair Display',serif;font-size:11px;font-weight:600;font-style:italic;letter-spacing:0.04em;text-align:center;line-height:1.3;color:rgba(255,255,255,0.95);text-shadow:0 1px 3px rgba(0,0,0,0.6);padding:4px 2px;word-break:break-word}
+.book-spine-author{position:relative;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'DM Sans',sans-serif;font-size:8px;font-weight:400;letter-spacing:0.08em;text-align:center;color:rgba(255,255,255,0.55);margin-top:6px}
+.book-top-line{position:absolute;top:12px;left:6px;right:6px;height:1px;background:rgba(212,172,74,0.5);z-index:2}
+.book-bot-line{position:absolute;bottom:12px;left:6px;right:6px;height:1px;background:rgba(212,172,74,0.5);z-index:2}
+.book-texture{position:absolute;inset:0;opacity:0.08;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.4) 0px,transparent 1px,transparent 3px)}
+.now-badge{position:absolute;top:5px;right:-1px;background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:7px;font-weight:800;padding:2px 5px;border-radius:1px;letter-spacing:0.06em;z-index:10}
+.shelf-shadow{height:28px;background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,transparent 100%);margin-bottom:3rem}
+.book-modal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.book-modal.open{opacity:1;pointer-events:all}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,18,40,0.85);backdrop-filter:blur(6px)}
+.modal-content{position:relative;background:var(--card);border-radius:8px;max-width:500px;width:100%;padding:2.5rem;z-index:1;transform:translateY(20px);transition:transform 0.3s;box-shadow:0 32px 80px rgba(0,0,0,0.35)}
+.book-modal.open .modal-content{transform:translateY(0)}
+.modal-color-bar{height:4px;border-radius:2px;margin-bottom:1.75rem}
+.modal-book-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:600;margin-bottom:0.2rem;color:var(--navy);font-style:italic}
+.modal-book-author{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:1rem}
+.modal-rating{display:flex;gap:3px;margin-bottom:1.25rem}
+.star{font-size:15px;color:var(--gold)}
+.modal-take-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;font-family:'DM Sans',sans-serif}
+.modal-take{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--navy);line-height:1.8}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.2s;font-family:'DM Sans',sans-serif}
+.modal-close:hover{background:var(--offwhite)}
+.beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.beyond-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.5rem}
+.beyond-icon{font-size:24px;margin-bottom:0.75rem;display:block}
+.beyond-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-bottom:0.5rem;color:var(--navy)}
+.beyond-desc{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);line-height:1.65}
+.contact-wrap{background:var(--ink);padding:6rem 3rem;text-align:center}
+.contact-wrap h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:0.75rem}
+.contact-inner p{font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.45);margin-bottom:2.5rem;font-size:16px}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-light{background:rgba(255,255,255,0.06);color:var(--white);border:1px solid rgba(255,255,255,0.15)}
+.btn-light:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.contact-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:0.75rem;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'DM Sans',sans-serif}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Alyssa Chow</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reading">Books</a></li>
+    <li><a href="#beyond">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero-center">
+    <div class="hero-eyebrow">Electrical Engineering · Purdue University · AI/ML Minor · Certificate in Entrepreneurship &amp; Innovation</div>
+    <h1>Alyssa<br><em>Chow</em></h1>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="https://linkedin.com/in/alyssa-c-9a803132b" class="btn btn-outline" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/Alyssa-Chow" class="btn btn-outline" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div id="about">
+  <div class="section-wrap">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Second-year EE student at Purdue's Elmore Family School of ECE, minoring in AI/ML and pursuing a Certificate in Entrepreneurship & Innovation. I'm drawn to the intersection of hardware, software, and human problems.</p>
+        <p>Whether I'm calibrating autonomous robot navigation algorithms, designing analog filter systems, or consulting early-stage startups on market strategy, I like problems that don't have obvious answers.</p>
+        <p>I'm deeply curious about how AI will reshape the way people work, an area I follow closely through independent research and industry events.</p>
+        <div class="insight-box">
+          <div class="insight-label">On building</div>
+          <p><em>The Lean Startup</em> changed how I approach everything. Ship early, iterate fast, don't let perfect be the enemy of done. I apply this directly to consulting work, school projects, and my own builds.</p>
+        </div>
+      </div>
+      <div>
+        <div class="skills-block">
+          <h4>Programming</h4>
+          <div class="pill-wrap"><span class="pill">Python (OOP)</span><span class="pill">C</span><span class="pill">MATLAB</span><span class="pill">SystemVerilog</span></div>
+        </div>
+        <div class="skills-block">
+          <h4>Hardware & Tools</h4>
+          <div class="pill-wrap"><span class="pill">Cursor</span><span class="pill">Claude Code</span><span class="pill">Raspberry Pi</span><span class="pill">Arduino</span><span class="pill">Git/GitHub</span><span class="pill">LTSpice</span><span class="pill">EasyEDA</span><span class="pill">Inventor</span></div>
+        </div>
+        <div class="skills-block">
+          <h4>Education</h4>
+          <div class="pill-wrap"><span class="pill">Purdue University</span><span class="pill">B.S. EE (Honors)</span><span class="pill">Minor: AI/ML</span><span class="pill">GPA 3.43</span><span class="pill">Dean's List: Spring & Fall '25</span><span class="pill">Certificate in Entrepreneurship &amp; Innovation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div id="experience">
+  <div class="section-wrap">
+    <h2>Experience &amp; Leadership</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Cloud & Portfolio Incubation Intern</span><span class="timeline-date">Summer 2026</span></div>
+        <div class="timeline-org">Nokia</div>
+        <p class="timeline-desc">Testing and validating a cloud-native testbed that gives hands-on access to Nokia's 5G core capabilities, and executing test cases against expected behavior. Separately, using Cursor to migrate services out of a monorepo into its own GitLab repo as 50+ independent Crossplane projects, enabling independent ownership and release instead of one large monorepo.</p>
+        <div class="project-tech" style="margin-top:0.75rem"><span class="tech-badge">5G Core</span><span class="tech-badge">Cursor</span><span class="tech-badge">Crossplane</span><span class="tech-badge">GitLab</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Volunteer Consultant</span><span class="timeline-date">Summer 2026</span></div>
+        <div class="timeline-org">AllPeople Marketplace</div>
+        <p class="timeline-desc">Conducting competitive pricing and catalog analysis for an impact-driven e-commerce platform, benchmarking against key industry players to identify margin improvement opportunities across a SKU catalog. Concurrently building an AI-powered interactive dashboard to display product impacts on margins.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Consultant</span><span class="timeline-date">Jan 2026 – Present</span></div>
+        <div class="timeline-org">Purdue Solutions Consulting</div>
+        <div class="timeline-sublabel">Fall '26: Incoming Project Manager</div>
+        <div class="timeline-sublabel">Spring '26: Survey Strategy Consultant — E-Commerce Startup</div>
+        <p class="timeline-desc" style="margin-top:0.5rem">Developed a Lean Startup-informed survey evaluation rubric to assess question clarity, customer discovery value, and assumption validation. Conducted market research using Mintel, PitchBook, and IBISWorld. Recommended distribution strategies to increase respondent conversion and mission-aligned engagement.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Secretary & Student Ambassador</span><span class="timeline-date">Oct 2025 – Present</span></div>
+        <div class="timeline-org">ECE Ambassadors — Elmore Family School of Electrical and Computer Engineering, Purdue</div>
+        <p class="timeline-desc">Designed an AI-assisted participation management workflow to parse event requests, standardize administrative data, generate reminder drafts, and support Google Sheets automation. Offer tours, office hours, and presentations for incoming freshmen and sophomores.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Peer Mentor</span><span class="timeline-date">Aug 2025 – Present</span></div>
+        <div class="timeline-org">John Martinson Honors College, Purdue University</div>
+        <p class="timeline-desc">Providing advice and resources to 8 freshmen in the Honors First Year Engineering Program. Planning events and offering guidance on professional development and student support.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">WiE Outreach Team Member</span><span class="timeline-date">Jun. 2025 – Feb. 2026</span></div>
+        <div class="timeline-org">Women in Engineering, Purdue</div>
+        <p class="timeline-desc">Oversaw engineering activities for 30+ students at an all-day event serving 100+ middle schoolers. Presented engineering concepts to students grades K–12.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">Administrative Intern</span><span class="timeline-date">May 2024 – Aug 2025</span></div>
+        <div class="timeline-org">Benet Academy</div>
+        <p class="timeline-desc">Centralized team input into a master spreadsheet and resolved scheduling and student information system issues using data analysis. Navigated confidential documents and trained a new team member on office workflow.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header"><span class="timeline-role">President, Engineering Club</span><span class="timeline-date">May 2023 – May 2024</span></div>
+        <div class="timeline-org">Benet Academy</div>
+        <p class="timeline-desc">Revived a dormant club to 25+ members across all grades. Facilitated a catapult design event at Nokia for 30+ students at "Take Your Children to Work Day."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div id="projects">
+  <div class="section-wrap">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-header-row">
+            <span class="project-card-title">Circuits Tutor — AI Study Agent</span>
+            <span class="project-tag tag-ai">AI · In Progress</span>
+          </div>
+          <div class="stage-row"><div class="stage-dot"></div><span class="stage-label">FastAPI backend live · Routing &amp; summary buffer built and tested</span></div>
+          <p class="project-desc">A personalized AI tutor for circuit analysis with a FastAPI backend that routes each question across Claude Opus, Sonnet, and Haiku based on complexity, plus a summary-buffer system that compresses conversation history to cut token costs without losing context. Benchmarked ~30% cheaper than an Opus-only approach while preserving quality on hard problems. Building toward image upload for problem input, a RAG knowledge base from course materials and past exams, and a React interface.</p>
+          <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">FastAPI</span><span class="tech-badge">Anthropic API</span><span class="tech-badge">Model routing</span><span class="tech-badge">RAG</span><span class="tech-badge">React</span></div>
+          <a href="https://github.com/Alyssa-Chow/circuits-tutor" class="project-repo" target="_blank">↗ github.com/Alyssa-Chow/circuits-tutor</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-header-row">
+            <span class="project-card-title">Optical Heart Rate Sensor</span>
+            <span class="project-tag tag-ee">EE · Analog</span>
+          </div>
+          <p class="project-desc">Designed and built a full biomedical sensing system — optical sensor, cascaded active filters, and an ADC comparator with hysteresis. Measured heart rate at 79 BPM with 2.5% error. Re-engineered to run on a single +5V supply by biasing the ground.</p>
+          <div class="project-tech"><span class="tech-badge">Op-amps</span><span class="tech-badge">LM339</span><span class="tech-badge">PPG/IR</span><span class="tech-badge">Signal conditioning</span></div>
+        </div>
+      </div>
+      <div class="project-card robot-card">
+        <div class="robot-inner">
+          <div class="robot-viz">
+            <canvas id="robotCanvas" width="360" height="192"></canvas>
+          </div>
+          <div class="project-card-inner">
+            <div class="project-header-row">
+              <span class="project-card-title">Autonomous Emergency Response Robot</span>
+              <span class="project-tag tag-green">Robotics · Python</span>
+            </div>
+            <p class="project-desc">Solely developed the Python control software on a Raspberry Pi for a team-built autonomous robot delivering emergency supplies. Designed navigation, obstacle-avoidance, and path-mapping algorithms from scratch.</p>
+            <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Raspberry Pi</span><span class="tech-badge">Pathfinding</span><span class="tech-badge">Motor control</span></div>
+            <a href="https://github.com/Alyssa-Chow/autonomous-maze-robot" class="project-repo" target="_blank">↗ github.com/Alyssa-Chow/autonomous-maze-robot</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-header-row">
+            <span class="project-card-title">Multi-Band Audio Equalizer</span>
+            <span class="project-tag tag-ee">EE · Audio</span>
+          </div>
+          <p class="project-desc">Designed and implemented a multi-band audio equalizer using analog filters, op-amps, and an LM386 power amplifier. Verified each filter stage independently with live audio output.</p>
+          <div class="project-tech"><span class="tech-badge">Analog filters</span><span class="tech-badge">LM386</span><span class="tech-badge">EasyEDA</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-header-row">
+            <span class="project-card-title">Smog Tower Feasibility Model</span>
+            <span class="project-tag tag-green">Python · Research</span>
+          </div>
+          <p class="project-desc">Built a Python simulation model estimating pollutant reduction and operating costs of smog tower deployment in Hong Kong. Concluded high costs make city-wide implementation infeasible.</p>
+          <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Data modeling</span><span class="tech-badge">Environmental</span></div>
+          <a href="https://github.com/Alyssa-Chow/smog-tower-model" class="project-repo" target="_blank">↗ github.com/Alyssa-Chow/smog-tower-model</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="bookshelf-wrap" id="reading">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2>Books that shaped<br>how I think</h2>
+    <p class="bookshelf-subtitle">Click any spine to see my take.</p>
+    <div class="shelf-scene">
+      <div class="shelf-glow"></div>
+      <div class="shelf-books" id="bookshelf"></div>
+      <div class="shelf-lamp">
+        <div class="lamp-shade"></div>
+        <div class="lamp-neck"></div>
+        <div class="lamp-base"></div>
+      </div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-shadow"></div>
+  </div>
+</div>
+
+<div class="book-modal" id="bookModal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <div class="modal-color-bar" id="modalBar"></div>
+    <div class="modal-book-title" id="modalTitle"></div>
+    <div class="modal-book-author" id="modalAuthor"></div>
+    <div class="modal-rating" id="modalRating"></div>
+    <div class="modal-take-label">My take</div>
+    <div class="modal-take" id="modalTake"></div>
+  </div>
+</div>
+
+<hr>
+
+<div id="beyond">
+  <div class="section-wrap">
+    <h2>Personal Interests</h2>
+    <div class="beyond-grid">
+      <div class="beyond-card">
+        <span class="beyond-icon">&#x1F916;</span>
+        <div class="beyond-title">AI &amp; the Future of Work</div>
+        <p class="beyond-desc">Researching how AI will reshape industries. Attended a BVA talk on AI's impact on the future of M&amp;A and continue to follow this space closely through independent study and industry events.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">&#x1F3B8;</span>
+        <div class="beyond-title">Musician &amp; Songwriter</div>
+        <p class="beyond-desc">Singer and guitarist in a 3-person band — performed at Purdue's BGR Slayter Slam for 6,000+ students at West Lafayette and 500+ at Indianapolis. Performed solo at the ECE Sound Sessions showcase.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">&#x26F3;</span>
+        <div class="beyond-title">Activities</div>
+        <p class="beyond-desc">High School Girls Golf four years. Lift regularly. Member of Alpha Xi Delta sorority at Purdue.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner" style="max-width:700px;margin:0 auto">
+    <div class="contact-eyebrow">Say hello</div>
+    <h2>Let's connect.</h2>
+    <p>Startups, circuits, AI, or book recommendations — my inbox is open.</p>
+    <div class="contact-links">
+      <a href="mailto:alyssachow34@gmail.com" class="btn btn-light">alyssachow34@gmail.com</a>
+      <a href="https://linkedin.com/in/alyssa-c-9a803132b" class="btn btn-light" target="_blank">LinkedIn &#x2197;</a>
+      <a href="https://github.com/Alyssa-Chow" class="btn btn-light" target="_blank">GitHub &#x2197;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const rc=document.getElementById('robotCanvas');
+const rx=rc.getContext('2d');
+const COLS=15,ROWS=8,CELL=24;
+const obs=[[2,3],[2,4],[5,1],[5,2],[8,4],[8,5],[11,2],[11,3],[13,5],[13,6],[4,6],[7,3]];
+const path=[[0,4],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4],[4,5],[5,5],[6,5],[6,4],[6,3],[6,2],[6,1],[7,1],[7,2],[7,4],[7,5],[7,6],[8,6],[9,6],[9,5],[9,4],[9,3],[9,2],[9,1],[10,1],[10,2],[10,3],[10,4],[10,5],[11,5],[12,5],[12,4],[12,3],[12,2],[12,1],[13,1],[14,1],[14,2],[14,3],[14,4]];
+let rIdx=0,rFrac=0,visited=new Set();
+function drawRobot(){
+  rx.fillStyle='#0D1627';rx.fillRect(0,0,rc.width,rc.height);
+  rx.strokeStyle='rgba(255,255,255,0.04)';rx.lineWidth=0.5;
+  for(let c=0;c<=COLS;c++){rx.beginPath();rx.moveTo(c*CELL,0);rx.lineTo(c*CELL,ROWS*CELL);rx.stroke()}
+  for(let r=0;r<=ROWS;r++){rx.beginPath();rx.moveTo(0,r*CELL);rx.lineTo(COLS*CELL,r*CELL);rx.stroke()}
+  obs.forEach(([c,r])=>{rx.fillStyle='rgba(184,149,42,0.18)';rx.fillRect(c*CELL+1,r*CELL+1,CELL-2,CELL-2);rx.fillStyle='rgba(184,149,42,0.4)';rx.fillRect(c*CELL+5,r*CELL+5,CELL-10,CELL-10)});
+  visited.forEach(k=>{const[c,r]=k.split(',').map(Number);rx.fillStyle='rgba(27,45,82,0.35)';rx.fillRect(c*CELL+1,r*CELL+1,CELL-2,CELL-2)});
+  const ts=Math.max(0,rIdx-14);
+  for(let i=ts;i<rIdx;i++){const a=(i-ts)/14,[c,r]=path[i];rx.fillStyle=`rgba(27,45,82,${a*0.6})`;rx.fillRect(c*CELL+1,r*CELL+1,CELL-2,CELL-2)}
+  rFrac+=0.022;
+  if(rFrac>=1){rFrac=0;rIdx=(rIdx+1)%path.length;if(rIdx===0)visited.clear();visited.add(path[rIdx].join(','));}
+  const cur=path[rIdx],nxt=path[(rIdx+1)%path.length];
+  const bx=cur[0]*CELL+CELL/2+(nxt[0]-cur[0])*CELL*rFrac;
+  const by=cur[1]*CELL+CELL/2+(nxt[1]-cur[1])*CELL*rFrac;
+  const g=rx.createRadialGradient(bx,by,0,bx,by,12);
+  g.addColorStop(0,'rgba(27,45,82,0.5)');g.addColorStop(1,'transparent');
+  rx.fillStyle=g;rx.beginPath();rx.arc(bx,by,12,0,Math.PI*2);rx.fill();
+  rx.fillStyle='#1B2D52';rx.beginPath();rx.arc(bx,by,7,0,Math.PI*2);rx.fill();
+  rx.fillStyle='#B8952A';rx.beginPath();rx.arc(bx,by,4,0,Math.PI*2);rx.fill();
+  const dest=path[path.length-1];
+  rx.fillStyle='rgba(184,149,42,0.9)';rx.font='13px serif';rx.fillText('\u2605',dest[0]*CELL+5,dest[1]*CELL+15);
+  requestAnimationFrame(drawRobot);
+}
+visited.add(path[0].join(','));drawRobot();
+
+const books=[
+  {title:'The Lean Startup',author:'Eric Ries',bg:'#1B2D52',h:185,w:38,rating:5,take:"Eric Ries reframed what progress means to me: the goal is not to perfect a solution the first time, but to get something real into the world fast enough to learn from it. I used to refine every detail on a project before considering it complete — each calculation, every line of code. Building an op amp from scratch, I made sure each component was perfectly placed on the breadboard and every wire was exactly the right length — only to have to tear it apart and debug it after testing. Now, rather than making every feature flawless, I focus on building a minimum viable product to test as fast as possible."},
+  {title:'Little Women',author:'Louisa May Alcott',bg:'#7E3A5C',h:195,w:44,rating:5,take:"Jo March taught me that what I love about being on the cutting edge of engineering is innovating solutions that don't exist yet. Jo pursued writing because she loved it too much not to try, without even knowing selling her writing was an option. Before I started engineering, I assumed it would be about solving hard problems and getting them right. What I found instead was something closer to what Jo had: a love for the attempt itself. What excites me now is not the guarantee of a solution but the possibility of creating one that hasn't been imagined yet."},
+  {title:'Klara and the Sun',author:'Kazuo Ishiguro',bg:'#2D4A3E',h:190,w:40,rating:5,take:"Building with AI made me view this book differently. Klara (a solar-powered robot) believed the Sun held the power to heal her companion Josie. Nobody explained that the Sun doesn't replenish human energy like it does robots, so Klara built her entire understanding around the only data available to her and acted on it with complete conviction. Klara illustrates how without sufficient context, even a deeply attentive system will draw conclusions that are internally coherent but disconnected from reality. The limitation is rarely the intelligence, but rather what the people using it fail to provide."},
+  {title:'Pride & Prejudice',author:'Jane Austen',bg:'#6B5E1A',h:182,w:38,rating:5,take:"Darcy and Elizabeth's communication issues are the reason I make sure my teams talk. When I join a new team, my first instinct is to go beyond reading the room and initiate honest conversations to understand each member's strengths, styles, and expectations — because the stalemate Austen spent two hundred pages resolving is one that clear communication can prevent entirely."},
+];
+const shelf=document.getElementById('bookshelf');
+books.forEach((b)=>{
+  const div=document.createElement('div');
+  div.className='book';
+  div.style.cssText=`height:${b.h}px;width:${b.w}px`;
+  div.innerHTML=`<div class="book-cover" style="background:${b.bg}"><div class="book-texture"></div><div class="book-top-line"></div><div class="book-spine-title">${b.title}</div><div class="book-spine-author">${b.author}</div><div class="book-bot-line"></div></div>${b.now?'<div class="now-badge">NOW</div>':''}`;
+  div.addEventListener('click',()=>openModal(b));
+  shelf.appendChild(div);
+});
+function openModal(b){
+  document.getElementById('modalTitle').textContent=b.title;
+  document.getElementById('modalAuthor').textContent=b.author;
+  document.getElementById('modalTake').textContent=b.take;
+  document.getElementById('modalBar').style.background=b.bg;
+  document.getElementById('modalRating').innerHTML=Array(5).fill(0).map((_,i)=>`<span class="star">${i<b.rating?'\u2605':'\u2606'}</span>`).join('');
+  document.getElementById('bookModal').classList.add('open');
+}
+function closeModal(){document.getElementById('bookModal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
